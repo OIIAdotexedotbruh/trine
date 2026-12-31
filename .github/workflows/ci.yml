@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build tri (release)
+        run: cargo build --release
+
+      - name: Run the test suite
+        run: ./run_tests.sh
+
+      - name: Smoke-test the examples
+        run: |
+          ./target/release/tri run examples/hello.tri
+          ./target/release/tri run examples/demo.tri

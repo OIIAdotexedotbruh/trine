@@ -1,0 +1,6 @@
+exists = true
+content = 'hello from a file
+second line
+'
+write ok = true
+read back = 'written by trine'

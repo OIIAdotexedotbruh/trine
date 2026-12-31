@@ -1,0 +1,6 @@
+m = {one: 1, two: 2}
+one = 1, missing = -1
+keys: [one, three, two]
+values: [1, 3, 2]
+has: true false
+empty map: {} len=0

@@ -1,0 +1,4 @@
+func main() -> int needs io:
+    let f = 1
+    f()
+    return 0

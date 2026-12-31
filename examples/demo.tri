@@ -1,0 +1,58 @@
+# A tour of Trine: records, value semantics, maps, results, capabilities.
+type Point = { x: int, y: int }
+
+func dist2(p: Point) -> int:
+    return p.x * p.x + p.y * p.y
+
+func scale(p: Point, k: int) -> Point:
+    return Point { x: p.x * k, y: p.y * k }
+
+func parse_age(s: string) -> int:
+    return parse_int(s) ?? 0
+
+func main() -> int needs io:
+    # records
+    let p = Point { x: 3, y: 4 }
+    print("dist2 = {dist2(p)}, scaled = {scale(p, 2)}")
+
+    # lists and value semantics: `b = a` copies, so a is unchanged
+    let a = [1, 2, 3]
+    let b = a
+    b.push(4)
+    print("a = {a}, b = {b}, len(a) = {len(a)}")
+
+    # strings
+    let greeting = "hello"
+    print("{greeting}, world!")
+    print("upper: {"hi".to_upper()}, len = {"abc".len()}")
+
+    # maps
+    let scores = {"ann": 10, "bob": 7}
+    print("ann = {scores["ann"] ?? 0}, bob = {scores["bob"] ?? 0}")
+    scores["ann"] = 11
+    print("scores = {scores}, keys = {keys(scores)}")
+
+    # loops
+    let total = 0
+    let i = 0
+    while i < 5:
+        i = i + 1
+        if i == 2:
+            continue
+        if i == 4:
+            break
+        total = total + i
+    print("total = {total}")
+
+    # if as an expression
+    let biggest = if total > 10: total else: 20
+    print("biggest = {biggest}")
+
+    # results
+    print("age = {parse_age("42")}, bad = {parse_age("abc")}")
+    print("ok = {ok(1)}, err = {err("nope")}")
+
+    # arithmetic
+    print("7 / 2 = {7 / 2}, 7 // 2 = {7 // 2}, 7 % 2 = {7 % 2}, -7 % 2 = {-7 % 2}")
+    print("2^10 = {pow(2, 10)}, sqrt(16) = {sqrt(16)}")
+    return 0

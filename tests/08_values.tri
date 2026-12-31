@@ -1,0 +1,21 @@
+# Value semantics: sharing a value copies it; the compiler elides the copy
+# when the value is not shared.
+func main() -> int needs io:
+    let a = [1, 2, 3]
+    let b = a
+    b.push(4)
+    print("a = {a}")
+    print("b = {b}")
+
+    let s = "shared"
+    let t = s
+    print("s = {s}, t = {t}")
+
+    let xs = [1, 2, 3]
+    let n = len(xs)
+    print("len = {n}, xs = {xs}")
+
+    # a value used once is moved, not copied
+    let big = [1, 2, 3, 4, 5]
+    print("big = {big}")
+    return 0

@@ -1,0 +1,9 @@
+func main() -> int needs io, time:
+    let t0 = now()
+    let total = 0
+    for i in range(2000000):
+        total = total + i * i % 100000
+    let t1 = now()
+    print("result = {total}")
+    print("time {t1 - t0}")
+    return 0

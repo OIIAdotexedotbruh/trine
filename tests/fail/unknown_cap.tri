@@ -1,0 +1,2 @@
+func main() -> int needs bogus:
+    return 0

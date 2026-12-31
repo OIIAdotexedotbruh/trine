@@ -1,0 +1,11 @@
+func main() -> int needs io:
+    let m = {"one": 1, "two": 2}
+    print("m = {m}")
+    print("one = {m["one"] ?? 0}, missing = {m["zzz"] ?? -1}")
+    m["three"] = 3
+    print("keys: {keys(m)}")
+    print("values: {values(m)}")
+    print("has: {m.has("one")} {m.has("nope")}")
+    let empty = {}
+    print("empty map: {empty} len={len(empty)}")
+    return 0

@@ -1,0 +1,6 @@
+func f() -> int:
+    let x = parse_int("1")?
+    return x
+
+func main() -> int:
+    return 0

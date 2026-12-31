@@ -1,0 +1,12 @@
+func main() -> int needs io:
+    print("1 + 2 * 3 = {1 + 2 * 3}")
+    print("(1 + 2) * 3 = {(1 + 2) * 3}")
+    print("10 - 3 - 2 = {10 - 3 - 2}")
+    print("10 / 4 = {10 / 4}, 10 // 4 = {10 // 4}, 10 % 4 = {10 % 4}")
+    print("-7 % 2 = {-7 % 2}, 7 % -2 = {7 % -2}")
+    print("cmp: {1 < 2} {2 <= 2} {3 > 4} {3 >= 3} {1 == 1} {1 != 2}")
+    print("logic: {true and false} {true or false} {not true}")
+    print("mixed: {10 > 5 and 5 > 1}")
+    print("abs: {abs(-5)} {min(3, 9)} {max(3, 9)}")
+    print("float: {1.5 + 2.5} {sqrt(16)} {pow(2, 8)} {floor(3.7)} {ceil(3.2)} {round(3.5)}")
+    return 0

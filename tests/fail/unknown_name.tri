@@ -1,0 +1,3 @@
+func main() -> int needs io:
+    print("{(nope)}")
+    return 0

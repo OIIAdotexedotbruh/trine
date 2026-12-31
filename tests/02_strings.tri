@@ -1,0 +1,16 @@
+func main() -> int needs io:
+    let s = "  Hello, Trine!  "
+    print("trim: '{s.trim()}'")
+    print("upper: {s.to_upper()}")
+    print("lower: {s.to_lower()}")
+    print("len: {s.len()}")
+    print("contains: {s.contains("Trine")}, starts: {s.starts_with("  Hello")}, ends: {s.ends_with("!  ")}")
+    print("replace: {s.replace("Trine", "Rust")}")
+    let parts = split("a,b,,c", ",")
+    print("split: {parts} len={len(parts)}")
+    print("join: {join(parts, "|")}")
+    print("parse: {parse_int("42")} {parse_float("3.5")} {parse_int("x") ?? -1}")
+    print("concat: {"a" + "b" + "c"}, repeat: {"ab" * 3}")
+    let answer = 42
+    print("braces: {{literal}}, escaped \{literal\}, value={answer}")
+    return 0

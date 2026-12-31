@@ -1,0 +1,12 @@
+[package]
+name = "trine"
+version = "0.1.0"
+edition = "2021"
+description = "Trine: a fast, safe, easy programming language, implemented in Rust."
+
+[[bin]]
+name = "tri"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
