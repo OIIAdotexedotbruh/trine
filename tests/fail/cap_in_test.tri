@@ -1,0 +1,3 @@
+func test_writes() -> int:
+    write_file("tests/out.txt", "x")
+    return 0

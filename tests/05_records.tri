@@ -1,0 +1,18 @@
+type Point = { x: int, y: int }
+type Rect = { a: Point, b: Point }
+
+func shift(p: Point, dx: int, dy: int) -> Point:
+    return Point { x: p.x + dx, y: p.y + dy }
+
+func area(r: Rect) -> int:
+    let w = r.b.x - r.a.x
+    let h = r.b.y - r.a.y
+    return w * h
+
+func main() -> int needs io:
+    let p = Point { x: 1, y: 2 }
+    let q = shift(p, 10, 20)
+    print("p = {p}, q = {q}")
+    let r = Rect { a: Point { x: 0, y: 0 }, b: Point { x: 3, y: 4 } }
+    print("area = {area(r)}")
+    return 0

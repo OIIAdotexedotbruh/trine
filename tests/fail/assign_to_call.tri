@@ -1,0 +1,6 @@
+func f() -> int:
+    return 1
+
+func main() -> int:
+    f() = 2
+    return 0

@@ -1,0 +1,4 @@
+func main() -> int needs io:
+    let n = 5
+    print("{n.frobnicate()}")
+    return 0

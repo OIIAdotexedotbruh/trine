@@ -1,0 +1,20 @@
+func main() -> int needs io:
+    let mut_list = [3, 1, 2]
+    print("sort: {sort(mut_list)}, reverse: {reverse(mut_list)}, sum: {sum(mut_list)}")
+    print("contains: {mut_list.contains(2)} {mut_list.contains(9)}")
+    let l = [1, 2, 3]
+    l.push(4)
+    print("push: {l}")
+    let p = l.pop()
+    print("pop ok: {p.is_ok()}, value: {p.unwrap()}, rest: {l}")
+    let e = pop([])
+    print("pop empty: {e.is_err()}")
+    let empty = []
+    print("empty: {empty} len={len(empty)}")
+    let nested = [[1, 2], [3, 4]]
+    print("nested: {nested}, first: {nested[0]}, first.first: {nested[0][0]}")
+    let total = 0
+    for n in l:
+        total = total + n
+    print("loop sum: {total}")
+    return 0

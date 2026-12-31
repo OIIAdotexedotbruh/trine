@@ -1,0 +1,11 @@
+func read_or_empty(path: string) -> string needs fs:
+    return read_file(path) ?? ""
+
+func main() -> int needs io, fs:
+    let path = "tests/data.txt"
+    print("exists = {file_exists(path)}")
+    print("content = '{read_or_empty(path)}'")
+    let w = write_file("/tmp/trine-test-out.txt", "written by trine")
+    print("write ok = {w.is_ok()}")
+    print("read back = '{read_or_empty("/tmp/trine-test-out.txt")}'")
+    return 0

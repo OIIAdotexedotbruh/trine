@@ -1,0 +1,10 @@
+func read_it(p: string) -> string needs fs:
+    return read_file(p) ?? ""
+
+func helper(p: string) -> string:
+    return read_it(p)
+
+func main() -> int:
+    let x = helper("input.txt")
+    print(x)
+    return 0

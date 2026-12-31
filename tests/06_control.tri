@@ -1,0 +1,29 @@
+func classify(n: int) -> string:
+    if n < 0:
+        return "negative"
+    elif n == 0:
+        return "zero"
+    else:
+        return "positive"
+
+func fib(n: int) -> int:
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+func main() -> int needs io:
+    print("{classify(-5)} {classify(0)} {classify(7)}")
+    print("fib(15) = {fib(15)}")
+    let i = 0
+    let acc = 0
+    while true:
+        i = i + 1
+        if i > 10:
+            break
+        if i % 2 == 0:
+            continue
+        acc = acc + i
+    print("odd sum 1..10 = {acc}")
+    let expr = if acc > 20: "big" else: "small"
+    print("expr = {expr}")
+    return 0

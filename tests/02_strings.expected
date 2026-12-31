@@ -1,0 +1,11 @@
+trim: 'Hello, Trine!'
+upper:   HELLO, TRINE!  
+lower:   hello, trine!  
+len: 17
+contains: true, starts: true, ends: true
+replace:   Hello, Rust!  
+split: [a, b, , c] len=4
+join: a|b||c
+parse: ok(42) ok(3.5) -1
+concat: abc, repeat: ababab
+braces: {literal}, escaped {literal}, value=42

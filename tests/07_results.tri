@@ -1,0 +1,18 @@
+func parse_positive(s: string) -> Result[int, string]:
+    let n = parse_int(s) ?? 0
+    if n <= 0:
+        return err("not positive")
+    return ok(n)
+
+func double(s: string) -> Result[int, string]:
+    let n = parse_positive(s)?
+    return ok(n * 2)
+
+func main() -> int needs io:
+    let a = parse_positive("21")
+    let b = parse_positive("-3")
+    print("a = {a}, b = {b}")
+    print("double(5) = {double('5')}, double(x) = {double('x')}")
+    print("a.is_ok() = {a.is_ok()}, b.is_err() = {b.is_err()}")
+    print("a.unwrap_or(0) = {a.unwrap_or(0)}")
+    return 0

@@ -1,0 +1,4 @@
+a = ok(21), b = err(not positive)
+double(5) = ok(10), double(x) = err(not positive)
+a.is_ok() = true, b.is_err() = true
+a.unwrap_or(0) = 21

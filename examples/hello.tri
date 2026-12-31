@@ -1,0 +1,15 @@
+# The obligatory first program.
+func add(a: int, b: int) -> int:
+    return a + b
+
+func main() -> int needs io:
+    print("hello, world")
+    let x = 3
+    let y = 4
+    print("{x} + {y} = {add(x, y)}")
+    let nums = [1, 2, 3]
+    let total = 0
+    for n in nums:
+        total = total + n
+    print("sum = {total}")
+    return 0

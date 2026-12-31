@@ -1,0 +1,40 @@
+# `tri test` runs every function whose name starts with test_.
+type Point = { x: int, y: int }
+
+func add(a: int, b: int) -> int:
+    return a + b
+
+func test_add():
+    assert(add(1, 2) == 3)
+    assert(add(-1, 1) == 0, "add(-1, 1) should be 0")
+
+func test_value_semantics():
+    let a = [1, 2, 3]
+    let b = a
+    b.push(4)
+    assert(a == [1, 2, 3], "sharing copies")
+    assert(b == [1, 2, 3, 4])
+
+func test_maps():
+    let m = {"a": 1}
+    m["b"] = 2
+    assert(m["a"] ?? 0 == 1)
+    assert(m["b"] ?? 0 == 2)
+    assert(m["zz"] ?? -1 == -1, "?? supplies a default")
+
+func test_results():
+    let r = parse_int("7")
+    assert(r.is_ok())
+    assert(r.unwrap() == 7)
+    assert(r.unwrap_or(0) == 7)
+    let e = parse_int("x")
+    assert(e.is_err())
+    assert(e.unwrap_or(0) == 0)
+
+func test_records():
+    let p = Point { x: 2, y: 3 }
+    let q = Point { x: p.x * 2, y: p.y * 2 }
+    assert(q.x == 4 and q.y == 6)
+
+func test_failing():
+    assert(1 == 2, "this one is supposed to fail")
